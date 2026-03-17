@@ -1,0 +1,223 @@
+:root {
+  --bg-dark: #0d1117;
+  --accent: #00ff41;
+  --accent-dim: #00cc34;
+  --accent-glow: rgba(0, 255, 65, 0.3);
+  --text: #c9d1d9;
+  --text-dim: #8b949e;
+  --border: #30363d;
+  --log-bg: #161b22;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+  background: var(--bg-dark);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* App layout */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--log-bg);
+}
+
+.app-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-shadow: 0 0 8px var(--accent-glow);
+  letter-spacing: 0.1em;
+}
+
+.app-main {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+.camera-section {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--border);
+}
+
+.log-section {
+  width: 380px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* Camera view */
+.camera-view-wrap {
+  flex: 1;
+  position: relative;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  border: 1px solid var(--accent);
+  box-shadow: inset 0 0 20px var(--accent-glow);
+}
+
+.camera-view-wrap video,
+.camera-view-wrap img,
+.camera-view-wrap canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.camera-view-wrap canvas {
+  pointer-events: none;
+}
+
+.camera-view-placeholder {
+  color: var(--text-dim);
+  font-size: 0.9rem;
+}
+
+/* Log panel */
+.log-panel {
+  flex: 1;
+  overflow-y: auto;
+  background: var(--log-bg);
+  border: 1px solid var(--border);
+  padding: 0.75rem;
+  font-size: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  position: relative;
+}
+
+.log-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 255, 65, 0.02) 2px,
+    rgba(0, 255, 65, 0.02) 4px
+  );
+  pointer-events: none;
+}
+
+.log-placeholder {
+  color: var(--text-dim);
+  font-style: italic;
+}
+
+.log-entry {
+  color: var(--accent-dim);
+  word-break: break-word;
+}
+
+.log-entry .ts {
+  color: var(--accent);
+  margin-right: 0.5rem;
+}
+
+/* Camera select */
+.camera-select-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.camera-select-wrap select,
+.camera-select-wrap input {
+  background: var(--bg-dark);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 0.4rem 0.6rem;
+  font-family: inherit;
+  font-size: 0.85rem;
+  border-radius: 2px;
+}
+
+.camera-select-wrap select:focus,
+.camera-select-wrap input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-glow);
+}
+
+.camera-select-wrap input[type="text"] {
+  min-width: 220px;
+}
+
+.camera-select-wrap label {
+  color: var(--text-dim);
+  font-size: 0.8rem;
+}
+
+.kawaii-url-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.kawaii-url-row input {
+  flex: 1;
+  min-width: 0;
+}
+
+.btn-primary {
+  background: var(--bg-dark);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  padding: 0.4rem 0.75rem;
+  font-family: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  border-radius: 2px;
+}
+
+.btn-primary:hover {
+  background: var(--accent-glow);
+  color: var(--bg-dark);
+}
+
+.kawaii-active {
+  color: var(--text-dim);
+  font-size: 0.8rem;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
